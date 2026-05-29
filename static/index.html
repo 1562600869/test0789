@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>线上读书会管理工具</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 线上读书会管理工具</h1>
+            <div class="nickname-section">
+                <label for="nickname">我的昵称：</label>
+                <input type="text" id="nickname" placeholder="请输入昵称">
+                <button id="saveNickname">保存</button>
+            </div>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="sessions">期数管理</button>
+            <button class="tab-btn" data-tab="notes">读书笔记</button>
+            <button class="tab-btn" data-tab="stats">参与统计</button>
+        </nav>
+
+        <div id="sessions-tab" class="tab-content active">
+            <div class="card">
+                <h2>➕ 创建新期数</h2>
+                <form id="sessionForm" class="form-grid">
+                    <div class="form-group">
+                        <label>期数编号：</label>
+                        <input type="text" name="session_num" required placeholder="例如：第1期">
+                    </div>
+                    <div class="form-group">
+                        <label>书名：</label>
+                        <input type="text" name="book_title" required placeholder="例如：百年孤独">
+                    </div>
+                    <div class="form-group">
+                        <label>主持人：</label>
+                        <input type="text" name="host" required placeholder="主持人昵称">
+                    </div>
+                    <div class="form-group">
+                        <label>开始日期：</label>
+                        <input type="date" name="start_date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>结束日期：</label>
+                        <input type="date" name="end_date" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <button type="submit" class="btn-primary">创建期数</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>📋 期数列表</h2>
+                <div id="sessionsList" class="sessions-list"></div>
+            </div>
+        </div>
+
+        <div id="notes-tab" class="tab-content">
+            <div class="card">
+                <h2>📝 选择期数</h2>
+                <select id="sessionSelect"></select>
+            </div>
+
+            <div class="card" id="noteSubmitCard" style="display:none;">
+                <h2>✍️ 提交读书笔记</h2>
+                <form id="noteForm">
+                    <div class="form-group">
+                        <label>笔记内容：</label>
+                        <textarea name="content" rows="6" required placeholder="写下你的读书感悟..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">提交笔记</button>
+                </form>
+                <div id="noteSubmittedMsg" style="display:none; color: #28a745; margin-top: 10px;">
+                    ✅ 你已提交过笔记
+                </div>
+            </div>
+
+            <div class="card" id="notesListCard" style="display:none;">
+                <h2>📖 笔记列表</h2>
+                <div id="notesList"></div>
+            </div>
+        </div>
+
+        <div id="stats-tab" class="tab-content">
+            <div class="card">
+                <h2>📊 选择期数查看统计</h2>
+                <select id="statsSessionSelect"></select>
+                <div id="statsContent" style="margin-top: 20px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="commentsModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>💬 评论</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="note-info"></div>
+                <h4>发表评论：</h4>
+                <form id="commentForm">
+                    <textarea id="commentContent" rows="3" required placeholder="写下你的评论..."></textarea>
+                    <button type="submit" class="btn-primary">发表评论</button>
+                </form>
+                <div id="commentsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
